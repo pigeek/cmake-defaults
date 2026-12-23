@@ -60,10 +60,10 @@ endif()
 set(RGL_CMAKE_DEFAULTS TRUE)
 
 # ---------------------------------------------------------------------------
-# 32 bit architectures unsupported
+# 32 bit architectures unsupported, except for WebAssembly
 # ---------------------------------------------------------------------------
 
-if(CMAKE_SIZEOF_VOID_P STREQUAL "4")
+if(CMAKE_SIZEOF_VOID_P STREQUAL "4" AND NOT EMSCRIPTEN)
   message(FATAL_ERROR "${PN}: project requires a 64 bit architecture!")
 endif()
 
@@ -135,6 +135,8 @@ if (MSVC)
   endif()
 elseif (APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL "arm64")
   set(${P}_NATIVE_FLAGS_DEFAULT "-mcpu=apple-m1")
+elseif (EMSCRIPTEN)
+  set(${P}_NATIVE_FLAGS_DEFAULT "")
 else()
   if (SKBUILD)
     if (CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64|ARM64")
